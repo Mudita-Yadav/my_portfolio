@@ -35,14 +35,6 @@ const Contact = () => {
     }, 650);
   };
 
-  const onHireMe = () => {
-    toast({
-      title: "Let’s build something great",
-      description: "Share a few details below and I’ll reply shortly.",
-    });
-    document.getElementById("contact-name")?.focus();
-  };
-
   const infos = [
     { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
     { icon: Globe, label: "LinkedIn", value: "linkedin.com/in/mudita", href: personal.socials.linkedin },
