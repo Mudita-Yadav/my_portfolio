@@ -1,13 +1,226 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0a0e17;
+  color: #e6edf3;
+  overflow-x: hidden;
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Selection */
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #ecfdf5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0e17; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+@layer base {
+  :root {
+    --background: 222 28% 7%;
+    --foreground: 210 20% 95%;
+    --card: 222 28% 9%;
+    --card-foreground: 210 20% 95%;
+    --popover: 222 28% 9%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 160 84% 45%;
+    --primary-foreground: 160 90% 10%;
+    --secondary: 222 20% 14%;
+    --secondary-foreground: 210 20% 95%;
+    --muted: 222 20% 14%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 160 84% 45%;
+    --accent-foreground: 160 90% 10%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 160 84% 45%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* ========== Animated gradient background (hero) ========== */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.hero-bg::before,
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: float 14s ease-in-out infinite;
+}
+.hero-bg::before {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle at 30% 30%, #10b981, transparent 60%);
+  top: -120px; left: -120px;
+}
+.hero-bg::after {
+  width: 620px; height: 620px;
+  background: radial-gradient(circle at 70% 70%, #0ea5e9, transparent 60%);
+  bottom: -160px; right: -160px;
+  animation-delay: -7s;
+}
+.hero-bg .blob-3 {
+  position: absolute;
+  width: 420px; height: 420px;
+  top: 40%; left: 45%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.35), transparent 60%);
+  filter: blur(80px);
+  border-radius: 9999px;
+  animation: float 18s ease-in-out infinite reverse;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* Grid overlay */
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(180deg, rgba(22,27,38,0.75), rgba(13,17,25,0.75));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+}
+.glass-hover { transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 20px 50px -12px rgba(16, 185, 129, 0.25);
+}
+
+/* Typing cursor */
+.caret::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  color: #34d399;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Fade-up reveal */
+/* .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+} */
+/* .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all .6s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+} */
+/* Skill bar animation */
+.skill-bar-inner {
+  transform-origin: left;
+  animation: barIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes barIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Hover glow for primary buttons */
+.btn-glow { transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease; }
+.btn-glow:hover { box-shadow: 0 0 0 4px rgba(16,185,129,0.15), 0 10px 30px -10px rgba(16,185,129,0.6); transform: translateY(-2px); }
+
+/* Marquee-like tag chips */
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+}
+
+/* Section label */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.kicker::before {
+  content: '';
+  width: 24px; height: 1px; background: #34d399;
+}
+
+/* Timeline */
+.timeline-line {
+  background: linear-gradient(180deg, rgba(52,211,153,0.5), rgba(52,211,153,0.05));
+}
+
+/* Noise overlay (subtle) */
+.noise::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.05;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
 }
